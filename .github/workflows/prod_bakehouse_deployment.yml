@@ -1,0 +1,33 @@
+name: Deploy Bakehouse Job to Prod
+
+on:
+  push:
+    branches:
+      - Main
+      - bakehouse+Analytics/**
+
+concurrency:
+  group: prod-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy bundle
+    runs-on: ubuntu-latest
+    env:
+      DATABRICKS_HOST: https://dbc-5a66e9bf-d3d2.cloud.databricks.com
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Databricks CLI
+        uses: databricks/setup-cli@main
+
+      - name: Deploy bundle to prod
+        run: databricks bundle deploy -t prod
+        working-directory: bakehouse_analytics
