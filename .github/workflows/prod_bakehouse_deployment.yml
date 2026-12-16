@@ -3,8 +3,8 @@ name: Deploy Bakehouse Job to Prod
 on:
   push:
     branches:
-      - Main
-      - bakehouse+Analytics/**
+      - main
+      - bakehouse_analytics/**
 
 concurrency:
   group: prod-deploy
