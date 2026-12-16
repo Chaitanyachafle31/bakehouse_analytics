@@ -24,13 +24,13 @@ resources:
       tasks:
         - task_key: Customer_360
           notebook_task:
-            notebook_path: bakehouse_analytics/src/customer_360.ipynb
+            notebook_path: ../src/customer_360.ipynb
 
         - task_key: Transcaction_summary
           depends_on:
             - task_key: Customer_360
           notebook_task:
-            notebook_path: bakehouse_analytics/src/transaction_summary.ipynb
+            notebook_path: ../src/transaction_summary.ipynb
         
 
       environments:
